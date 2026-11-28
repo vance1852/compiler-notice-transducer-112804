@@ -1,0 +1,69 @@
+{
+  "program_versions": [
+    "r1",
+    "r2"
+  ],
+  "prefix": [
+    "open:M1",
+    "text:东门"
+  ],
+  "endings": [
+    [
+      "finish"
+    ],
+    [
+      "cancel:M1"
+    ],
+    [
+      "cancel:M2"
+    ]
+  ],
+  "terminal": {
+    "board": {
+      "buffer": 2,
+      "can_retract": false
+    },
+    "phone": {
+      "buffer": 6,
+      "can_retract": true
+    }
+  },
+  "outbox": [
+    {
+      "notice": "M1",
+      "terminal": "board",
+      "rev": "r1",
+      "status": "fragment_ack"
+    },
+    {
+      "notice": "M1",
+      "terminal": "phone",
+      "rev": "r2",
+      "status": "received"
+    },
+    {
+      "notice": "M2",
+      "terminal": "phone",
+      "rev": "r2",
+      "status": "confirmed"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "r1",
+      "unresolved": [
+        "M1"
+      ],
+      "confirmed": [
+        "M2"
+      ]
+    },
+    {
+      "id": "r2",
+      "supersedes": {
+        "M1": "r1"
+      },
+      "supports_office": true
+    }
+  ]
+}

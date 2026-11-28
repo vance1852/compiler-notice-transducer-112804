@@ -1,0 +1,5 @@
+stream notice
+when open(event) text(place) then finish => show event, place
+when open(event) text(place) then cancel(target) if event == target => retract event
+when open(event) text(place) then cancel(target) if event != target => show event, place
+latency prefix <= 2 segments
